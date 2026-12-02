@@ -28,7 +28,7 @@ int main(){
 
     ll l = min(a, min(b, c)), r = 1e18 + 5, mid, res = -1;
     while(l <= r){
-        mid = (l + r) / 2;
+        mid = (l + r) / 2; 
         if(mid / a + mid / b + mid / c - mid / lcm(a, b) - mid / lcm(b, c) - mid / lcm(a, c) + mid / lcm(a, lcm(b, c)) >= n){
             res = mid;
             r = mid - 1;
