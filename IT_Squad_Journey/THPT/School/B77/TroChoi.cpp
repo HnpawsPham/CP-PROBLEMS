@@ -18,7 +18,7 @@ namespace sub3{
     int cnt[maxn];
 
     void sol(){
-        int res = 0;
+        ll res = 0;
         for(int l = 0; l < n; l++){
             int d = 0;
             memset(cnt, 0, sizeof cnt);
@@ -28,7 +28,7 @@ namespace sub3{
                 else if(!cnt[a[r]]) d++;
                 cnt[a[r]]++;
 
-                if(r - l + 1 >= 3 && d)
+                if(r - l + 1 >= 3 && d >= 3)
                     res += d - 2; 
             }
         }
