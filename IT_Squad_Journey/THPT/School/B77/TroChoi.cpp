@@ -19,18 +19,22 @@ namespace sub3{
 
     void sol(){
         ll res = 0;
+        memset(cnt, 0, sizeof cnt);
+
         for(int l = 0; l < n; l++){
             int d = 0;
-            memset(cnt, 0, sizeof cnt);
-            
+    
             for(int r = l; r < n; r++){
                 if(cnt[a[r]] == 1) d--;
                 else if(!cnt[a[r]]) d++;
                 cnt[a[r]]++;
 
-                if(r - l + 1 >= 3 && d >= 3)
+                if(r - l + 1 >= 3 && d >= 3 && cnt[a[l]] == 1 && cnt[a[r]] == 1) 
                     res += d - 2; 
             }
+
+            for(int r = l; r < n; r++)
+                cnt[a[r]]--;
         }
         cout<<res;
     }
